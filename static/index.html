@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>moodmood</title>
+<meta name="claude:search" content="시술 이력과 원하는 조건을 입력하면 비슷한 염색 사례를 찾아주는 웹앱입니다. 미용사는 사례를 등록하고 JSON으로 내보낼 수 있습니다. 예시 데이터는 가상입니다.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+<h1>moodmood</h1>
+<nav><button id="t1" aria-pressed="true">사례 찾기</button><button id="t2" aria-pressed="false">미용사 사례 등록</button></nav>
+
+<section id="find">
+<p class="sub">현재 표시되는 기본 사례는 <b>가상 데이터</b>입니다. 결과는 성공 확률이 아니라 조건이 비슷한 정도입니다.</p>
+<form id="q">
+<fieldset><legend>현재 모발 레벨 (모르면 ‘모름’)</legend><div class="chart" id="chart"></div></fieldset>
+<label>과거 탈색 횟수<input name="past_bleach_count" type="number" min="0" placeholder="모르면 비워두세요"></label>
+<label>흑색 염색 이력<select name="black_dye_history"><option value="">모름</option><option value="no">없음</option><option value="yes">있음</option></select></label>
+<label>마지막 시술 후 몇 개월<input name="months_since_last" type="number" min="0" placeholder="모르면 비워두세요"></label>
+<label>희망 색상<select name="target_color"></select></label>
+<label>추가 탈색은 최대 몇 회<input name="max_bleach" type="number" min="0" value="2" required></label>
+<label>방문은 최대 몇 회<input name="max_visits" type="number" min="1" value="1" required></label>
+<label>유지 관리<select name="maintenance"><option value="low">최소한으로</option><option value="normal">보통</option><option value="">상관없음</option></select></label>
+<button class="go">비슷한 사례 찾기</button>
+</form>
+<div id="out" aria-live="polite"></div>
+</section>
+
+<section id="add" hidden>
+<p class="sub">모르는 값은 비워두세요. 등록한 사례는 <b>서버 DB에</b> 저장됩니다.</p>
+<form id="c"></form>
+<p id="msg" role="status"></p>
+<h2>데이터 내보내기와 가져오기</h2>
+<textarea id="json" rows="6" aria-label="사례 JSON"></textarea>
+<button id="exp">등록한 사례를 JSON으로 보기</button>
+<button id="imp">위 JSON을 가져오기</button>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
